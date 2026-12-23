@@ -1,0 +1,35 @@
+# .github/workflows/ci.yml
+
+name: SocialSphere CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build_and_test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Create .env file
+        run: cp .env.example .env
+
+      - name: Install dependencies
+        run: npm install
+
+      # --- ADD THIS NEW STEP ---
+      - name: Fix Permissions
+        run: chmod +x ./node_modules/.bin/jest
+
+      - name: Run tests
+        run: npx jest
